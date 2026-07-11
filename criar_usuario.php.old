@@ -1,0 +1,13 @@
+<?php
+include 'conexao.php';
+
+$usuario = "admin";
+$senha = password_hash("123456", PASSWORD_DEFAULT);
+$perfil = "ADMIN";
+
+$conn->query("
+  INSERT INTO usuario (usuario, senha, perfil)
+  VALUES ('$usuario', '$senha', '$perfil')
+");
+
+echo "Usuário criado!";
